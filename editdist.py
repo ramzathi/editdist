@@ -23,13 +23,13 @@ def distance(left: str, right: str) -> int:
 
 def within(left: str, right: str, limit: int) -> bool:
     if limit < 0:
-        raise ValueError("上限不能为负")
+        raise ValueError("limit must be non-negative")
     return distance(left, right) <= limit
 
 
 def farthest(needle: str, options: list[str]) -> str:
     if not options:
-        raise ValueError("没有候选")
+        raise ValueError("candidates must not be empty")
     return max(options, key=lambda item: (distance(needle, item), item))
 
 
@@ -39,25 +39,25 @@ def by_distance(needle: str, options: list[str]) -> list[str]:
 
 def within_any(needle: str, options: list[str], limit: int) -> bool:
     if limit < 0:
-        raise ValueError("上限不能为负")
+        raise ValueError("limit must be non-negative")
     return any(within(needle, item, limit) for item in options)
 
 
 def beyond(needle: str, options: list[str], limit: int) -> list[str]:
     if limit < 0:
-        raise ValueError("上限不能为负")
+        raise ValueError("limit must be non-negative")
     return [item for item in options if not within(needle, item, limit)]
 
 
 def nearest_distance(needle: str, options: list[str]) -> int:
     if not options:
-        raise ValueError("没有候选")
+        raise ValueError("candidates must not be empty")
     return distance(needle, closest(needle, options))
 
 
 def tied(needle: str, options: list[str]) -> list[str]:
     if not options:
-        raise ValueError("没有候选")
+        raise ValueError("candidates must not be empty")
     limit = nearest_distance(needle, options)
     return [item for item in options if distance(needle, item) == limit]
 
@@ -68,7 +68,7 @@ def only_closest(needle: str, options: list[str]) -> bool:
 
 def spread_of(needle: str, options: list[str]) -> int:
     if not options:
-        raise ValueError("没有候选")
+        raise ValueError("candidates must not be empty")
     dists = [distance(needle, item) for item in options]
     return max(dists) - min(dists)
 
@@ -79,7 +79,7 @@ def nearest_count(needle: str, options: list[str]) -> int:
 
 def closest(needle: str, options: list[str]) -> str:
     if not options:
-        raise ValueError("没有候选")
+        raise ValueError("candidates must not be empty")
     return min(options, key=lambda item: (distance(needle, item), item))
 
 def far_count(needle: str, options: list[str]) -> int:
