@@ -87,3 +87,6 @@ def far_count(needle: str, options: list[str]) -> int:
 
 def even_spread(needle: str, options: list[str]) -> bool:
     return bool(options) and spread_of(needle, options) == 0
+
+def any_tied(needle: str, options: list[str]) -> bool:
+    return not only_closest(needle, options) and nearest_count(needle, options) > 1
