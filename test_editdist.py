@@ -1,6 +1,6 @@
 import unittest
 
-from editdist import beyond, by_distance, closest, distance, farthest, nearest_count, nearest_distance, only_closest, spread_of, tied, within, within_any, far_count, even_spread
+from editdist import beyond, by_distance, closest, distance, farthest, nearest_count, nearest_distance, only_closest, spread_of, tied, within, within_any, far_count, even_spread, any_tied
 
 
 class EditdistTest(unittest.TestCase):
@@ -33,6 +33,9 @@ class EditdistTest(unittest.TestCase):
 
         self.assertTrue(even_spread("cat", ["cat", "cat"]))
         self.assertFalse(even_spread("cat", ["cat", "dog"]))
+
+        self.assertTrue(any_tied("ab", ["ac", "ad"]))
+        self.assertFalse(any_tied("ab", ["ab", "cd"]))
 
 if __name__ == "__main__":
     unittest.main()
