@@ -90,3 +90,6 @@ def even_spread(needle: str, options: list[str]) -> bool:
 
 def any_tied(needle: str, options: list[str]) -> bool:
     return not only_closest(needle, options) and nearest_count(needle, options) > 1
+
+def exact_match_in(needle: str, options: list[str]) -> bool:
+    return bool(options) and nearest_distance(needle, options) == 0
