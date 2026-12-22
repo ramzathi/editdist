@@ -93,3 +93,6 @@ def any_tied(needle: str, options: list[str]) -> bool:
 
 def exact_match_in(needle: str, options: list[str]) -> bool:
     return bool(options) and nearest_distance(needle, options) == 0
+
+def all_within(needle: str, options: list[str], limit: int) -> bool:
+    return bool(options) and len(beyond(needle, options, limit)) == 0
