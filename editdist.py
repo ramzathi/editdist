@@ -96,3 +96,6 @@ def exact_match_in(needle: str, options: list[str]) -> bool:
 
 def all_within(needle: str, options: list[str], limit: int) -> bool:
     return bool(options) and len(beyond(needle, options, limit)) == 0
+
+def beyond_count(needle: str, options: list[str], limit: int) -> int:
+    return len(beyond(needle, options, limit))
