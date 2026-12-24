@@ -1,6 +1,6 @@
 import unittest
 
-from editdist import beyond, by_distance, closest, distance, farthest, nearest_count, nearest_distance, only_closest, spread_of, tied, within, within_any, far_count, even_spread, any_tied, exact_match_in, all_within
+from editdist import beyond, by_distance, closest, distance, farthest, nearest_count, nearest_distance, only_closest, spread_of, tied, within, within_any, far_count, even_spread, any_tied, exact_match_in, all_within, beyond_count
 
 
 class EditdistTest(unittest.TestCase):
@@ -42,6 +42,8 @@ class EditdistTest(unittest.TestCase):
 
         self.assertTrue(all_within("cat", ["cat", "bat"], 1))
         self.assertFalse(all_within("cat", ["cat", "house"], 1))
+
+        self.assertEqual(beyond_count("cat", ["cat", "house"], 1), 1)
 
 if __name__ == "__main__":
     unittest.main()
